@@ -1,0 +1,19 @@
+
+services:
+  - type: web
+    name: sales-backend
+    env: docker
+    rootDir: backend
+    plan: free
+    autoDeploy: true
+
+  - type: static
+    name: sales-frontend
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: url
+          name: sales-backend
